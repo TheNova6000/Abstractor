@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we find abstractions in hyperspace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6f2fb;color:#10181f;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:36px 24px 64px}
+.project{margin:0 0 6px;font-size:15px;color:#3b4d5c}
+h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:650;max-width:22ch}
+.idea{margin:0 0 28px;font-size:19px;max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.view{position:sticky;top:16px;background:#fff;border-radius:14px;padding:18px}
+#cap{font-size:20px;font-weight:600;min-height:32px}
+#read{font-size:15px;color:#3b4d5c;min-height:26px}
+canvas{display:block;width:100%;height:min(400px,42vh);min-height:300px;cursor:grab;touch-action:pan-y}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-size:15px}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #7c97ab;border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{background:#e6f2fb}
+#play{background:#10181f;color:#fff;border-color:#10181f;min-width:84px}
+:focus-visible{outline:3px solid #1b6fb8;outline-offset:2px}
+#zoom{flex:1;min-width:120px;accent-color:#1b6fb8}
+ol{list-style:none;margin:0;padding:0}
+.step{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:14px 18px}
+.step:hover{background:#d5e8f7}
+.step[aria-current=step]{background:#fff}
+.step b{display:block;font-size:19px;font-weight:600}
+.step span{display:block}
+.step .f{margin-top:6px;font-family:Cambria,Georgia,serif;font-size:18px;color:#14578f}
+section{margin-top:52px;max-width:68ch}
+h2{font-size:26px;line-height:1.25;margin:0 0 10px;font-weight:650}
+section p{margin:0 0 14px}
+blockquote{margin:16px 0;padding:18px 22px;background:#fff;border-radius:12px;font-size:19px}
+@media(max-width:820px){main{padding:24px 14px 48px}.stage{grid-template-columns:minmax(0,1fr)}.view{position:static;padding:14px}canvas{height:320px}}
+</style>
+</head>
+<body>
+<main>
+<p class="project">Resolving the Abstraction Problem Across Hierarchical Data Structures</p>
+<h1>How we find abstractions in hyperspace</h1>
+<p class="idea">An abstraction is a region of the space that stays together, with a border that luck can't explain.</p>
+
+<div class="stage">
+<div class="view">
+<div id="cap"></div>
+<div id="read"></div>
+<canvas id="cv" role="img" aria-label="A turning cloud of 40 made-up points that joins into a tree and splits into groups inside groups"></canvas>
+<div class="row"><button id="play">Pause</button><button id="next">Next step</button>
+<label>Data <select id="kind"><option value="1">With real groups</option><option value="0">Pure noise</option></select></label></div>
+<div class="row"><label for="zoom">Zoom</label><span>far</span><input type="range" id="zoom" min="0" max="2" step="1" value="0"><span>near</span></div>
+</div>
+<ol id="steps">
+<li><button class="step"><b>1. Raw items</b><span>At first there is no useful order. We don't know who belongs with whom.</span></button></li>
+<li><button class="step"><b>2. Translate</b><span>Each item becomes a vector, so it gets a place. Alike items land close together: meaning becomes distance.</span><span class="f">d² = 2 − 2 cos θ</span></button></li>
+<li><button class="step"><b>3. Join</b><span>The two nearest join, then the next, then whole groups, until all is one. The growing lines are the tree.</span><span class="f">added spread = n₁n₂ / (n₁ + n₂) · ‖m₁ − m₂‖²</span></button></li>
+<li><button class="step"><b>4. Test against luck</b><span>We make 19 fake clouds with the same spread but no groups. The split is kept only if it is stronger than all of them.</span><span class="f">share = between / total, &nbsp; p = 1 / 20 = .05</span></button></li>
+<li><button class="step"><b>5. Zoom</b><span>From far away it is one whole. Closer, it opens into 2 groups, and each of those into 2 more. Every rung is a level of abstraction.</span></button></li>
+</ol>
+</div>
+
+<section>
+<h2>What pure noise shows</h2>
+<p>Switch the data to Pure noise. The tree is still built, because joining always works. But the split doesn't beat luck, so the cloud stays one whole however far you zoom.</p>
+<p>That is how the system avoids inventing groups. It can answer "nothing here".</p>
+</section>
+<section>
+<h2>Say it in one breath</h2>
+<blockquote>We turn data into places, let neighbours join into a tree, and keep only the borders that luck can't make. What stays together at each zoom level is an abstraction.</blockquote>
+<p>No border is ever perfect. There are only stronger and weaker ones, and those we can measure.</p>
+</section>
+<section>
+<h2>What this picture leaves out</h2>
+<p>These are 40 made-up points in 3 directions, so that we can see them. Real data can have thousands of directions; distance works the same way there. The formula in step 2 is for vectors of length 1, which the picture does not draw.</p>
+<p>In the real program, words and traits are shuffled to make the fake copies. Measured numbers get a bell-shaped cloud, as shown here. The program can miss levels. In recordings over time this luck test invents groups, so version 1.1 judges those with one equation instead: (differentiation − integration) / boundary cost.</p>
+</section>
+</main>
+<script>
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function make(seed,groups){const r=rng(seed),g=()=>Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(6.283185*r());
+const C=[[-1.5,-.62,.3],[-1.5,.72,-.3],[1.5,-.62,-.4],[1.5,.72,.4]],P=[];
+for(let i=0;i<40;i++){const c=C[i>>3>4?0:Math.floor(i/10)];P.push(groups?c.map(v=>v+.2*g()):[1.0*g(),.7*g(),.6*g()])}
+const mean=I=>[0,1,2].map(k=>I.reduce((a,p)=>a+p[k],0)/I.length),d2=(a,b)=>a.reduce((s,v,k)=>s+(v-b[k])**2,0);
+function ward(Q){let N=Q.map((p,i)=>({ids:[i],m:p}));const out=[];while(N.length>1){let b=[1e9];for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const x=N[i],y=N[j],c=x.ids.length*y.ids.length/(x.ids.length+y.ids.length)*d2(x.m,y.m);if(c<b[0])b=[c,i,j]}
+const x=N[b[1]],y=N[b[2]],ids=x.ids.concat(y.ids),n={ids,m:mean(ids.map(i=>Q[i])),a:x,b:y,cost:b[0]};N=N.filter(z=>z!==x&&z!==y);N.push(n);out.push(n)}return out}
+function share(Q){const w=ward(Q),t=w.reduce((s,n)=>s+n.cost,0);return w[w.length-1].cost/t}
+function copy(Q){const m=mean(Q),n=Q.length,c=[0,1,2].map(i=>[0,1,2].map(j=>Q.reduce((s,p)=>s+(p[i]-m[i])*(p[j]-m[j]),0)/(n-1))),L=[[0,0,0],[0,0,0],[0,0,0]];
+for(let i=0;i<3;i++)for(let j=0;j<=i;j++){let s=c[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];L[i][j]=i==j?Math.sqrt(Math.max(s,1e-9)):s/L[j][j]}
+return Q.map(()=>{const z=[g(),g(),g()];return[0,1,2].map(i=>m[i]+L[i][0]*z[0]+L[i][1]*z[1]+L[i][2]*z[2])})}
+const merges=ward(P),root=merges[merges.length-1],tests=[];let first=null;
+function test(n,depth){n.depth=depth;if(n.ids.length<6||!n.a)return;const Q=n.ids.map(i=>P[i]),s=share(Q),cs=[];for(let k=0;k<19;k++){const c=copy(Q);if(!first)first=c;cs.push(share(c))}
+n.share=s;n.best=Math.max(...cs);n.real=s>n.best;tests.push(n);if(n.real){test(n.a,depth+1);test(n.b,depth+1)}}
+test(root,0);
+function level(z){const out=[];(function f(n,d){if(d<z&&n.real){f(n.a,d+1);f(n.b,d+1)}else out.push(n)})(root,0);return out}
+return{P,merges,root,copy:first,tests,level}}
+const $=i=>document.getElementById(i),cv=$('cv'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// two blues and two darks: the pair of colours shows which small groups share a big one
+const col=['#1b6fb8','#63b0ea','#10181f','#7a8b99'],grey='#6b7f8f',len=[3.5,4.5,8,8,9],steps=[...document.querySelectorAll('.step')];
+const r0=rng(99),raw=Array.from({length:40},()=>[(r0()-.5)*4.6,(r0()-.5)*2.6,(r0()-.5)*2]);
+let D,stage=0,t=0,run=!still,ang=.35,last=0,pos=raw.map(p=>p.slice()),drag=null,said='';
+const luckNow=()=>stage==3&&t%4>=2;
+function load(){D=make(5,$('kind').value=='1');go(0)}
+function go(s){stage=s;t=still?len[s]*.8:0;if(s<4)$('zoom').value=0;steps.forEach((b,i)=>i==s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));say()}
+function say(){const n=D.root,luck=luckNow(),z=+$('zoom').value;let a,b;
+if(stage==0){a='Raw items: no order yet';b='40 made-up items'}
+if(stage==1){a='Translate: every item gets its place';b='Alike items land close together'}
+if(stage==2){a='Join: the nearest pair first, then groups';b=Math.min(39,Math.floor(t/6*39))+' of 39 joins'}
+if(stage==3){a=luck?'A luck copy: same spread, no groups made':'The real data';b='Strength of the top split: real '+n.share.toFixed(2)+', best of 19 copies '+n.best.toFixed(2)+(n.real?'. The border is real.':'. Luck does as well.')}
+if(stage==4){const k=D.level(z).length;a=n.real?(z==0?'Far away: one whole':z==1?'Closer: 2 abstractions':'Closer still: '+k+' abstractions, inside the 2'):'Nothing here: it stays one whole';b=n.real?'Move the zoom to walk the ladder':'No split beat luck, so zooming shows no groups'}
+if(a+b!==said){said=a+b;$('cap').textContent=a;$('read').textContent=b}}
+function draw(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;
+if(run){t+=dt;if(!drag)ang+=dt*.22;if(stage==4&&t<len[4])$('zoom').value=Math.min(2,Math.floor(t/3));if(t>len[stage]&&stage<4)go(stage+1)}
+say();
+const W=cv.clientWidth,H=cv.clientHeight,q=devicePixelRatio||1,w=Math.round(W*q),h=Math.round(H*q);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,W,H);
+const S=Math.min(W/6.2,H/3.9),ca=Math.cos(ang),sa=Math.sin(ang);
+const pr=p=>{const x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,y=p[1]*.96-z*.28,f=5/(5+z);return[W/2+x*S*f,H/2-y*S*f,f]};
+const goal=stage==0?raw:luckNow()?D.copy:D.P,e=still?1:1-Math.exp(-dt*4);
+pos.forEach((p,i)=>{for(let k=0;k<3;k++)p[k]+=(goal[i][k]-p[k])*e});
+cx.strokeStyle=grey;cx.globalAlpha=.4;cx.lineWidth=1;const o=pr([-2.3,-1.5,-1]);[[2.1,-1.5,-1],[-2.3,1.5,-1],[-2.3,-1.5,1.2]].forEach(a=>{const v=pr(a);cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(v[0],v[1]);cx.stroke()});
+const L=stage==4?D.level(+$('zoom').value):[],who={};
+L.forEach((n,g)=>n.ids.forEach(i=>who[i]=L.length==1?grey:L.length==2?col[g*2]:col[g%4]));
+if(stage==2||stage==4){const show=stage==2?Math.min(39,Math.floor(t/6*39)):39;D.merges.slice(0,show).forEach((n,j)=>{const cut=stage==4&&!L.some(l=>n.ids.every(i=>l.ids.includes(i))),u=pr(n.a.m),v=pr(n.b.m);
+cx.globalAlpha=cut?.4:.8;cx.setLineDash(cut?[4,5]:[]);cx.strokeStyle=stage==4&&!cut?who[n.ids[0]]:grey;cx.lineWidth=stage==2&&j==show-1?3:1.3;cx.beginPath();cx.moveTo(u[0],u[1]);cx.lineTo(v[0],v[1]);cx.stroke()});cx.setLineDash([])}
+if(stage==4)L.forEach(n=>{const c=pr(n.m);let R=0;n.ids.forEach(i=>{const p=pr(pos[i]);R=Math.max(R,Math.hypot(p[0]-c[0],p[1]-c[1]))});R=Math.min(R+12,H/2-4);cx.beginPath();cx.arc(c[0],c[1],R,0,7);cx.fillStyle=cx.strokeStyle=who[n.ids[0]];cx.globalAlpha=.1;cx.fill();cx.globalAlpha=.85;cx.lineWidth=1.5;cx.stroke()});
+pos.map((p,i)=>[pr(p),i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>{cx.globalAlpha=Math.max(.6,Math.min(1,.35+.6*(p[2]-.6)));cx.beginPath();cx.arc(p[0],p[1],4.8*p[2],0,7);
+if(luckNow()){cx.strokeStyle=col[0];cx.lineWidth=2;cx.stroke()}else{cx.fillStyle=stage==4?who[i]:col[2];cx.fill()}});
+cx.globalAlpha=1;requestAnimationFrame(draw)}
+function lab(){$('play').textContent=run?'Pause':'Play'}
+$('play').onclick=()=>{run=!run;if(run&&stage==4&&t>=len[4])go(0);lab()};
+$('next').onclick=()=>go((stage+1)%5);
+steps.forEach((b,i)=>b.onclick=()=>go(i));
+$('kind').onchange=load;
+$('zoom').oninput=()=>{const v=$('zoom').value;go(4);t=len[4]+1;$('zoom').value=v;say()};
+cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag!==null){ang+=(e.clientX-drag)*.01;drag=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+lab();load();requestAnimationFrame(draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abstractor"
+version = "1.1"
+description = "Data without labels in, a tree of groups inside groups out, or 'nothing here'"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-learn"]
+authors = [{ name = "Srikrishna Batkeeri" }]
+
+[tool.setuptools]
+packages = ["abstractor"]

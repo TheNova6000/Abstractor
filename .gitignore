@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.env
+.~lock*
+# kept on the owner's computer only
+report/
+older-results/
+demo/RUN-LIVE.bat
+IN-SOCIALITY-AND-BENCHMARKS.md
